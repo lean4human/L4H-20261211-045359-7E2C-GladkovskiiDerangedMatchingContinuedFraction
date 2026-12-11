@@ -24,6 +24,30 @@
           "value": "证明错排匹配数的普通生成函数连分式猜想，确定连分式展开的全部系数与递推数列一致。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts at zero, normalization covers the constant coefficient, the indicator handles the linear coefficient, and the last equalities separate degree zero from every positive degree.",
+        "correspondence": {
+          "conclusion": "The last two equalities for the normalized family express that the zeroth tail divided by one plus the variable is the ordinary generating function.",
+          "correspondence": "Unit inversion converts the nested fraction to a product equation. Its coefficients give the exact finite convolution in Lean and the final conjuncts compare the zeroth tail to the sequence.",
+          "definitions": "The sequence has two natural initial values and the shifted recurrence from the entry. A coefficient family represents the normalized rational formal power series tails.",
+          "hypotheses": "Indices are nonnegative. The sequence satisfies the initial values and recurrence of the source. The variable is formal and every tail has unit constant term.",
+          "reviewer": "site-review-FlooB-IJonFBifDYjOrDnPZEVYwc7BE-PeibTqmG0IY",
+          "scope": "The proposition covers every tail index and every coefficient, and states the identity itself in the direction of the original conjecture.",
+          "source_statement": "The signed Gladkovskii entry in the Formula section of OEIS A053871 asserts a continued fraction for the ordinary generating function of the recurrence in the heading."
+        },
+        "dependencies": "The target uses Mathlib for natural and rational arithmetic and finite sums. Its source interpretation uses the Cauchy product and the unit criterion in rational formal power series.",
+        "domains": "Sequence terms and indices are natural numbers. Tail coefficients are rational, with natural sequence terms cast to the rationals for comparison.",
+        "evidence": {
+          "audit_sha256": "db0ff557d456a06411aea76f06bfcf4f4516580a7959bf2dbbface05718a31a3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1d78c0ef5f574a431132121abba8ba40cb9e1b84bcf04cbe1d999240775f7e09"
+        },
+        "nonvacuity": "Recursion on pairs constructs the sequence. Recursion on degree constructs the unique normalized tails simultaneously for all tail indices. The resulting root equality is a separate obligation.",
+        "preparer": "site-publication-04b9d6b2627ed850933f41c65eec19890cf5fbc3",
+        "reviewer": "site-review-FlooB-IJonFBifDYjOrDnPZEVYwc7BE-PeibTqmG0IY",
+        "source_sha256": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554",
+        "target_digest": "c8245d14b6da58db1184f48ada970142c84cb91496b6b80cb5bcd086ce6b5cf1"
+      },
       "source": {
         "authors": [
           "Sergei N. Gladkovskii"
@@ -34,7 +58,7 @@
         "revision": "04b9d6b2627ed850933f41c65eec19890cf5fbc3",
         "sha256": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8245d14b6da58db1184f48ada970142c84cb91496b6b80cb5bcd086ce6b5cf1"
     }
   }

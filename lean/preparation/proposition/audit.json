@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial values cover indices zero and one. The first recurrence instance computes the term at index two.",
+      "clause": "sequence-recurrence",
+      "conclusion": "Every sequence satisfying those antecedents is subject to the ensuing ordinary generating function identity.",
+      "definitions": "The recurrence in the OEIS title is shifted by two to give successive natural number indices without subtraction.",
+      "dependencies": "The OEIS title and Offset give the recurrence and starting index. The Maple code corroborates both initial conditions.",
+      "hypotheses": "The two initial values and the full recurrence are the three antecedents defining the input sequence.",
+      "nonvacuity": "Recursion on successive pairs constructs a sequence with these antecedents and determines it uniquely.",
+      "quantifiers": "Every natural valued sequence is quantified universally. The recurrence must hold at every nonnegative index.",
+      "scope_and_credit": "The recurrence identifies the exact sequence named in Gladkovskii’s formula and covers every term from offset zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tail index is zero and all successor tails exist. The degree zero equation forces the constant coefficient to be one.",
+      "clause": "formal-fraction",
+      "conclusion": "The unit denominators allow the current tail times one plus the variable minus the weighted variable times the successor tail to equal one plus the variable, with the subtraction inside the factor multiplying the current tail.",
+      "definitions": "The ordinary generating function uses the sequence terms as coefficients. The normalized tails are rational formal series with constant coefficient one.",
+      "dependencies": "Unit inversion in the rational formal series ring turns the original nested fraction into the product equation and also recovers the fraction from it.",
+      "hypotheses": "One plus the formal variable, each tail and the outer denominator have constant terms one, one and minus one respectively, so they are units.",
+      "nonvacuity": "The coefficients of each new degree are determined from lower degrees simultaneously at every tail index.",
+      "quantifiers": "The target quantifies existentially over a rational coefficient family indexed by all nonnegative tail indices and degrees.",
+      "scope_and_credit": "The outer subtraction and internal quotient in the manuscript reproduce the Formula entry signed by Gladkovskii in November 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree index zero the sum has one term and the indicator is one. Every summation index is at most the degree index, so natural subtraction is exact.",
+      "clause": "tail-coefficients",
+      "conclusion": "The two successive coefficients on the left equal the indicator plus a weighted convolution at the previous degree.",
+      "definitions": "The second argument of the family is degree. The indicator on the right is the contribution of the linear term of one plus the variable.",
+      "dependencies": "The variable factor lowers the required product degree by one. The finite range ending just before the successor of the degree index includes that index.",
+      "hypotheses": "This coefficient recurrence uses rational arithmetic, the normalized constants and a finite Cauchy sum through the previous degree.",
+      "nonvacuity": "Fixing the constants gives a starting degree and the next row of coefficients across all tails uses only preceding rows.",
+      "quantifiers": "The constant condition ranges over all tail indices and the degree step over all pairs of tail indices and natural degrees.",
+      "scope_and_credit": "The coefficient recurrence encodes all the normalized formal tails without restricting their indices or truncating the series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has no predecessor. At degree one the comparison uses the given sequence terms at indices one and zero.",
+      "clause": "root-coefficients",
+      "conclusion": "The constant coefficient is the initial sequence term. Each positive-degree coefficient is the corresponding sequence term plus its predecessor.",
+      "definitions": "Dividing the zeroth tail by one plus the variable gives the proposed ordinary generating function. Multiplication by that unit gives the equivalent coefficient comparison.",
+      "dependencies": "Coefficientwise equality and natural to rational casts give the formal power series equality after multiplication by the unit.",
+      "hypotheses": "The same existential family must satisfy both these comparisons and the earlier normalization and tail recurrence.",
+      "nonvacuity": "The tail equations already fix their witness uniquely by degree. The root comparisons impose the full conjectured identity as a further obligation.",
+      "quantifiers": "The last two conjuncts compare the zeroth tail at degree zero and at every positive degree.",
+      "scope_and_credit": "The conjunction captures the positive statement of Gladkovskii’s conjectured ordinary generating function for all coefficients.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d78c0ef5f574a431132121abba8ba40cb9e1b84bcf04cbe1d999240775f7e09",
+  "repository": "lean4human/L4H-20261211-045359-7E2C-GladkovskiiDerangedMatchingContinuedFraction",
+  "reviewer_operation": "site-review-FlooB-IJonFBifDYjOrDnPZEVYwc7BE-PeibTqmG0IY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading and Offset specify the sequence used by the signed November 2013 conjecture. The frozen manuscript retains the ordinary generating function, the full nested recurrence, and the equality using the zeroth tail. The Lean target includes both initial values and the entire sequence recurrence, all normalized tail coefficients and their convolution, and the final comparison at zero and every positive degree. The unit denominators make the formal series and coefficient formulations equivalent.",
+  "source_digest": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554",
+  "target_id": "proposition"
+}

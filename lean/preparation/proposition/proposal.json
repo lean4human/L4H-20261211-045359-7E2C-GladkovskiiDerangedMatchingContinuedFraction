@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the sequence of deranged matching numbers defined by\n$$a(0)=1,\\qquad a(1)=0,\\qquad a(n+2)=2(n+1)\\bigl(a(n+1)+a(n)\\bigr)\\quad(n\\geq 0).$$",
+      "id": "sequence-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ,\n    a 0 = 1 →\n    a 1 = 0 →\n    (∀ n : ℕ, a (n + 2) = 2 * (n + 1) * (a (n + 1) + a n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its ordinary generating function is $A(x)=\\sum_{n=0}^\\infty a(n)x^n$.\n\nSergei N. Gladkovskii conjectured the continued-fraction identity\n$$A(x)=\\frac{T_0(x)}{1+x},\\qquad T_k(x)=1-\\frac{x(k+1)}{x(k+1)-\\dfrac{1+x}{T_{k+1}(x)}}\\quad(k\\geq 0).$$\n\nInterpret the tails as formal power series with constant coefficient one. Equivalently, define $t_{k,n}=[x^n]T_k(x)$ for all nonnegative integers $k,n$. The tail equations determine these coefficients by",
+      "id": "formal-fraction",
+      "lean_fragment": "    ∃ t : ℕ → ℕ → ℚ,\n      (∀ k : ℕ, t k 0 = 1) ∧\n      (∀ k n : ℕ,\n        t k (n + 1) + t k n =\n          (if n = 0 then (1 : ℚ) else 0) +\n            ((k : ℚ) + 1) *\n              Finset.sum (Finset.range (n + 1))\n                (fun i => t k i * t (k + 1) (n - i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the tails as formal power series with constant coefficient one. Equivalently, define $t_{k,n}=[x^n]T_k(x)$ for all nonnegative integers $k,n$. The tail equations determine these coefficients by\n$$t_{k,0}=1,\\qquad t_{k,n+1}+t_{k,n}=\\delta_{n,0}+(k+1)\\sum_{i=0}^n t_{k,i}t_{k+1,n-i},$$\nwhere $\\delta_{n,0}$ is one when $n=0$ and zero otherwise. The conjecture asserts that for these tails",
+      "id": "tail-coefficients",
+      "lean_fragment": "    ∃ t : ℕ → ℕ → ℚ,\n      (∀ k : ℕ, t k 0 = 1) ∧\n      (∀ k n : ℕ,\n        t k (n + 1) + t k n =\n          (if n = 0 then (1 : ℚ) else 0) +\n            ((k : ℚ) + 1) *\n              Finset.sum (Finset.range (n + 1))\n                (fun i => t k i * t (k + 1) (n - i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\delta_{n,0}$ is one when $n=0$ and zero otherwise. The conjecture asserts that for these tails\n$$t_{0,0}=a(0),\\qquad t_{0,n+1}=a(n+1)+a(n)\\quad(n\\geq 0).$$",
+      "id": "root-coefficients",
+      "lean_fragment": "      t 0 0 = (a 0 : ℚ) ∧\n      (∀ n : ℕ, t 0 (n + 1) = (a (n + 1) : ℚ) + (a n : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04b9d6b2627ed850933f41c65eec19890cf5fbc3",
+  "reading": {
+    "en": {
+      "contribution": "The target states equality of all coefficients of the ordinary generating function and the normalized continued fraction over the rational numbers.",
+      "credit": "Sergei N. Gladkovskii proposed the continued fraction in the Formula section of OEIS entry A053871 on November 13, 2013. Ilya Gutkovskiy contributed a summation formula for the ordinary generating function in 2019.",
+      "motivation": "The recurrence specifies the deranged matching counts term by term. The conjecture asks whether their ordinary generating function has the specified infinite continued fraction.",
+      "statement": "Let $a(n)$ be the sequence of deranged matching numbers defined by\n$$a(0)=1,\\qquad a(1)=0,\\qquad a(n+2)=2(n+1)\\bigl(a(n+1)+a(n)\\bigr)\\quad(n\\geq 0).$$\nIts ordinary generating function is $A(x)=\\sum_{n=0}^\\infty a(n)x^n$.\n\nSergei N. Gladkovskii conjectured the continued-fraction identity\n$$A(x)=\\frac{T_0(x)}{1+x},\\qquad T_k(x)=1-\\frac{x(k+1)}{x(k+1)-\\dfrac{1+x}{T_{k+1}(x)}}\\quad(k\\geq 0).$$\n\nInterpret the tails as formal power series with constant coefficient one. Equivalently, define $t_{k,n}=[x^n]T_k(x)$ for all nonnegative integers $k,n$. The tail equations determine these coefficients by\n$$t_{k,0}=1,\\qquad t_{k,n+1}+t_{k,n}=\\delta_{n,0}+(k+1)\\sum_{i=0}^n t_{k,i}t_{k+1,n-i},$$\nwhere $\\delta_{n,0}$ is one when $n=0$ and zero otherwise. The conjecture asserts that for these tails\n$$t_{0,0}=a(0),\\qquad t_{0,n+1}=a(n+1)+a(n)\\quad(n\\geq 0).$$",
+      "title": "Gladkovskii’s continued fraction conjecture for deranged matching numbers"
+    },
+    "zh": {
+      "contribution": "形式化目标在有理数域上表达普通生成函数与归一化无穷连分式在所有次数上的逐系数相等。",
+      "credit": "Sergei N. Gladkovskii 于 2013 年 11 月 13 日在 OEIS 条目 A053871 的公式栏提出连分式猜想。Ilya Gutkovskiy 于 2019 年给出了普通生成函数的求和式。",
+      "motivation": "错排匹配数由递推式逐项确定。这个猜想询问其普通生成函数是否也能写成原条目给出的无穷连分式。",
+      "statement": "设错排匹配数列 $a(n)$ 由以下递推关系定义\n$$a(0)=1,\\qquad a(1)=0,\\qquad a(n+2)=2(n+1)\\bigl(a(n+1)+a(n)\\bigr)\\quad(n\\geq 0).$$\n其普通生成函数为 $A(x)=\\sum_{n=0}^\\infty a(n)x^n$。\n\nSergei N. Gladkovskii 提出如下连分式恒等式猜想\n$$A(x)=\\frac{T_0(x)}{1+x},\\qquad T_k(x)=1-\\frac{x(k+1)}{x(k+1)-\\dfrac{1+x}{T_{k+1}(x)}}\\quad(k\\geq 0).$$\n\n将各级连分式尾项解释为常数项为一的形式幂级数。等价地，对所有非负整数 $k,n$ 记 $t_{k,n}=[x^n]T_k(x)$。尾项方程按下式唯一确定这些系数\n$$t_{k,0}=1,\\qquad t_{k,n+1}+t_{k,n}=\\delta_{n,0}+(k+1)\\sum_{i=0}^n t_{k,i}t_{k+1,n-i},$$\n其中 $\\delta_{n,0}$ 在 $n=0$ 时等于一，否则等于零。猜想断言这些尾项满足\n$$t_{0,0}=a(0),\\qquad t_{0,n+1}=a(n+1)+a(n)\\quad(n\\geq 0).$$",
+      "title": "Gladkovskii 的错排匹配数连分式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045359-7E2C-GladkovskiiDerangedMatchingContinuedFraction",
+  "review_scope": {
+    "boundary_cases": "The sequence starts at zero, normalization covers the constant coefficient, the indicator handles the linear coefficient, and the last equalities separate degree zero from every positive degree.",
+    "correspondence": {
+      "conclusion": "The last two equalities for the normalized family express that the zeroth tail divided by one plus the variable is the ordinary generating function.",
+      "correspondence": "Unit inversion converts the nested fraction to a product equation. Its coefficients give the exact finite convolution in Lean and the final conjuncts compare the zeroth tail to the sequence.",
+      "definitions": "The sequence has two natural initial values and the shifted recurrence from the entry. A coefficient family represents the normalized rational formal power series tails.",
+      "hypotheses": "Indices are nonnegative. The sequence satisfies the initial values and recurrence of the source. The variable is formal and every tail has unit constant term.",
+      "reviewer": "site-review-FlooB-IJonFBifDYjOrDnPZEVYwc7BE-PeibTqmG0IY",
+      "scope": "The proposition covers every tail index and every coefficient, and states the identity itself in the direction of the original conjecture.",
+      "source_statement": "The signed Gladkovskii entry in the Formula section of OEIS A053871 asserts a continued fraction for the ordinary generating function of the recurrence in the heading."
+    },
+    "dependencies": "The target uses Mathlib for natural and rational arithmetic and finite sums. Its source interpretation uses the Cauchy product and the unit criterion in rational formal power series.",
+    "domains": "Sequence terms and indices are natural numbers. Tail coefficients are rational, with natural sequence terms cast to the rationals for comparison.",
+    "nonvacuity": "Recursion on pairs constructs the sequence. Recursion on degree constructs the unique normalized tails simultaneously for all tail indices. The resulting root equality is a separate obligation.",
+    "preparer": "site-publication-04b9d6b2627ed850933f41c65eec19890cf5fbc3",
+    "reviewer": "site-review-FlooB-IJonFBifDYjOrDnPZEVYwc7BE-PeibTqmG0IY",
+    "source_sha256": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554",
+    "target_digest": "c8245d14b6da58db1184f48ada970142c84cb91496b6b80cb5bcd086ce6b5cf1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergei N. Gladkovskii"
+    ],
+    "locator": "OEIS entry A053871, Formula section, the continued fraction conjecture signed by Sergei N. Gladkovskii on November 13, 2013.",
+    "path": "README.md",
+    "prior_credit": "Sergei N. Gladkovskii is credited with the continued fraction conjecture. The same entry records a later ordinary generating function expressed as a sum by Ilya Gutkovskiy on April 12, 2019.",
+    "revision": "04b9d6b2627ed850933f41c65eec19890cf5fbc3",
+    "sha256": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554"
+  },
+  "source_digest": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554",
+  "sources": {
+    "README.md": {
+      "sha256": "cc74130bc849c0be5de0010280ef62c4e068a984ec3bd62c5dd644aeb8e00554"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ,\n    a 0 = 1 →\n    a 1 = 0 →\n    (∀ n : ℕ, a (n + 2) = 2 * (n + 1) * (a (n + 1) + a n)) →\n    ∃ t : ℕ → ℕ → ℚ,\n      (∀ k : ℕ, t k 0 = 1) ∧\n      (∀ k n : ℕ,\n        t k (n + 1) + t k n =\n          (if n = 0 then (1 : ℚ) else 0) +\n            ((k : ℚ) + 1) *\n              Finset.sum (Finset.range (n + 1))\n                (fun i => t k i * t (k + 1) (n - i))) ∧\n      t 0 0 = (a 0 : ℚ) ∧\n      (∀ n : ℕ, t 0 (n + 1) = (a (n + 1) : ℚ) + (a n : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "c8245d14b6da58db1184f48ada970142c84cb91496b6b80cb5bcd086ce6b5cf1"
+  },
+  "target_id": "proposition"
+}
